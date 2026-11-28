@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ed">
+<title>PHAD — Paper, made with care</title>
+<meta name="description" content="PHAD student-made paper crafts and a fun paper-plane game. Exchange pens, no money.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHAD">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #20382e;
+  --green: #294b3b;
+  --leaf: #718268;
+  --cream: #f8f5ed;
+  --paper: #fffdf8;
+  --peach: #e8a57e;
+  --muted: #74796e;
+  --line: #e7e2d7;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.topline {
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7vw;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e8e3d9;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 29px;
+  letter-spacing: .16em;
+}
+
+.brand small {
+  display: block;
+  font: 9px 'DM Sans', sans-serif;
+  letter-spacing: .23em;
+  color: var(--muted);
+  margin-top: -3px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 34px;
+  font-size: 14px;
+}
+
+.navlinks a { padding: 9px 0; }
+.navlinks a:hover { color: #9b684d; }
+
+.cart {
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  padding: 10px 17px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  padding: 68px 9vw 78px;
+  gap: 5vw;
+  overflow: hidden;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: #9b684d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font: 600 clamp(45px, 6.3vw, 78px)/1.04 'Playfair Display', serif;
+  letter-spacing: -.04em;
+  margin: 19px 0 20px;
+  max-width: 620px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #687168;
+  max-width: 450px;
+  margin: 0 0 30px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 15px 23px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  border: 1px solid var(--green);
+  transition: .2s;
+}
+
+.button:hover {
+  background: #3c634f;
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  height: 420px;
+  position: relative;
+  border-radius: 48% 48% 4px 4px;
+  background: #e7d8bf;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art:before,
+.hero-art:after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #d1bb98;
+  opacity: .55;
+}
+
+.hero-art:before {
+  width: 290px;
+  height: 290px;
+  top: 42px;
+  right: -80px;
+}
+
+.hero-art:after {
+  width: 200px;
+  height: 200px;
+  bottom: -65px;
+  left: -55px;
+}
+
+.spark {
+  position: absolute;
+  color: #fff9e8;
+  font-size: 30px;
+  right: 54px;
+  top: 72px;
+  z-index: 2;
+}
+
+.section { padding: 76px 9vw; }
+
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 32px;
+}
+
+.section h2 {
+  font: 600 clamp(34px, 4vw, 48px)/1.1 'Playfair Display', serif;
+  margin: 10px 0 0;
+}
+
+.sectionhead p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 76px;
+}
+
+.category {
+  min-height: 190px;
+  padding: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .2s;
+}
+
+.category:hover {
+  transform: translateY(-4px);
+  border-color: #b5b99e;
+}
+
+.category .icon { font-size: 30px; }
+
+.category h3 {
+  font: 600 23px 'Playfair Display', serif;
+  margin: 0 0 6px;
+}
+
+.category p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.shop { background: #f0ede4; }
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.filter {
+  border: 1px solid #cfcbbf;
+  color: #576255;
+  background: transparent;
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.product {
+  background: var(--paper);
+  padding: 12px;
+  border: 1px solid #ebe6dc;
+}
+
+.product-art {
+  height: 205px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-art span {
+  font-size: 77px;
+  filter: drop-shadow(0 9px 7px #413a2520);
+  transform: rotate(-7deg);
+}
+
+.product-photo {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 7px #413a2520);
+}
+
+.product-photo + span { display: none; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.photo-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card p {
+  margin: 10px 2px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.art-1 { background: #e8d7c5; }
+.art-2 { background: #dce0cf; }
+.art-3 { background: #e8d1c5; }
+.art-4 { background: #d7dfd5; }
+.art-5 { background: #e8dfc8; }
+.art-6 { background: #dfd8e6; }
+.art-7 { background: #e7d9cd; }
+.art-8 { background: #d5e0dc; }
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fffdf0;
+  padding: 6px 9px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.product h3 {
+  font: 600 18px 'Playfair Display', serif;
+  margin: 14px 2px 5px;
+}
+
+.product .desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 2px 13px;
+  min-height: 32px;
+  line-height: 1.5;
+}
+
+.buyrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 2px 2px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.add {
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: transparent;
+  padding: 8px 11px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.add:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9vw;
+  align-items: center;
+}
+
+.storybox {
+  background: #dfe3d4;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  font-size: 100px;
+  border-radius: 45% 45% 3px 3px;
+}
+
+.story p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.note {
+  background: #e9c3a8;
+  padding: 58px 9vw;
+  text-align: center;
+}
+
+.note h2 {
+  font: 600 38px 'Playfair Display', serif;
+  margin: 0 0 13px;
+}
+
+.note p {
+  color: #624b3c;
+  font-size: 14px;
+  margin: 0;
+}
+
+.footer {
+  background: var(--green);
+  color: white;
+  padding: 38px 9vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.footer .brand small { color: #d0d8ce; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 120px);
+  background: #20382e;
+  color: white;
+  padding: 13px 20px;
+  z-index: 30;
+  font-size: 13px;
+  transition: .3s;
+  box-shadow: 0 5px 25px #0002;
+}
+
+.toast.show { transform: translate(-50%, 0); }
+
+.install-btn {
+  margin: 10px 0 0;
+  cursor: pointer;
+}
+
+.game { background: #e9eee4; }
+
+.game-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+
+.game-score { font-weight: 700; }
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #dce9e4;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.game-button {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.game-button:hover { background: #3c634f; }
+
+.game-tip {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .nav { padding: 0 5vw; height: 68px; }
+  .navlinks { gap: 17px; }
+  .hero {
+    padding: 55px 7vw;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hero-art { height: 340px; }
+  .section { padding: 60px 7vw; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .story { gap: 35px; }
+  .product-art { height: 180px; }
+}
+
+@media (max-width: 520px) {
+  .topline { font-size: 10px; }
+  .navlinks { gap: 12px; font-size: 12px; }
+  .brand { font-size: 24px; }
+  .cart { padding: 9px 11px; font-size: 11px; }
+  .hero h1 { font-size: 49px; }
+  .hero-art { height: 300px; }
+  .categories {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 55px;
+  }
+  .category { min-height: 145px; }
+  .sectionhead { display: block; }
+  .sectionhead p { margin-top: 8px; }
+  .grid { gap: 10px; }
+  .product { padding: 8px; }
+  .product-art { height: 145px; }
+  .product-art span { font-size: 60px; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .product h3 { font-size: 16px; }
+  .story { grid-template-columns: 1fr; }
+  .storybox { min-height: 220px; }
+  .footer {
+    display: block;
+    text-align: center;
+  }
+  .footer .brand { margin-bottom: 18px; }
+  .game-wrap { padding: 9px; }
+  .game-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .install-btn { margin-top: 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="topline">MADE BY STUDENTS · EXCHANGED FOR PENS</div>
+
+<header class="nav">
+  <a class="brand" href="#home">PHAD<small>HANDMADE · PLAYFUL · PHAD</small></a>
+  <nav class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#game">Game</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <button class="cart" id="cartBtn" aria-label="Shopping cart">
+    Bag <span id="count">0</span> · <span id="total">0</span> pens
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div>
+      <div class="eyebrow">A student-run handmade project</div>
+      <h1>Made by hand.<br>Ready to play.</h1>
+      <p>Shop handmade planes, boats, ninja stars, wands, and Tipi Tipi Top. Exchange pens for products — no money needed.</p>
+      <a class="button" href="#shop">Explore the shop&nbsp; →</a>
+      <button class="button install-btn" id="installBtn" hidden>Install PHAD app&nbsp; ↓</button>
+    </div>
+    <div class="hero-art" aria-label="PHAD handmade products">
+      <span style="font-size:150px;position:relative;z-index:2;filter:drop-shadow(0 18px 14px #66543b30)">🎨</span>
+      <span class="spark">✳</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">The PHAD shop</div>
+        <h2>Planes, boats, ninja stars, wands and more.</h2>
+      </div>
+      <p>Explore handmade favourites, exchanged for pens.</p>
+    </div>
+    <div class="categories">
+      <a class="category" href="#shop" data-jump="all">
+        <span class="icon">🎨</span>
+        <div>
+          <h3>Tipi Tipi Top</h3>
+          <p>Folded from square paper and opened and closed with four fingers.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section shop" id="shop">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Made in small batches</div>
+        <h2>Shop handmade favourites.</h2>
+      </div>
+      <p>Choose your item and exchange it for pens. No money involved.</p>
+    </div>
+
+    <div class="filters" aria-label="Filter products">
+      <button class="filter active" data-filter="all">Everything</button>
+      <button class="filter" data-filter="planes">Planes</button>
+      <button class="filter" data-filter="boats">Boats</button>
+      <button class="filter" data-filter="ninja stars">Ninja stars</button>
+      <button class="filter" data-filter="wands">Wands</button>
+      <button class="filter" data-filter="tipi tipi top">Tipi Tipi Top</button>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section class="section" id="creations">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Made by our team</div>
+        <h2>PHAD paper creations.</h2>
+      </div>
+      <p>Real photos of our handmade work.</p>
+    </div>
+
+    <div class="photo-grid">
+      <article class="photo-card"><img src="assets/plane-01.jpg" alt="PHAD paper plane design 1"><p>Paper plane · design 1</p></article>
+      <article class="photo-card"><img src="assets/plane-02.jpg" alt="PHAD paper plane design 2"><p>Paper plane · design 2</p></article>
+      <article class="photo-card"><img src="assets/plane-03.jpg" alt="PHAD paper plane design 3"><p>Paper plane · design 3</p></article>
+      <article class="photo-card"><img src="assets/plane-04.jpg" alt="PHAD paper plane design 4"><p>Paper plane · design 4</p></article>
+      <article class="photo-card"><img src="assets/plane-05.jpg" alt="PHAD paper plane design 5"><p>Paper plane · design 5</p></article>
+      <article class="photo-card"><img src="assets/plane-06.jpg" alt="PHAD paper plane design 6"><p>Paper plane · design 6</p></article>
+      <article class="photo-card"><img src="assets/plane-07.jpg" alt="PHAD paper plane design 7"><p>Paper plane · design 7</p></article>
+      <article class="photo-card"><img src="assets/plane-08.jpg" alt="PHAD paper plane design 8"><p>Paper plane · design 8</p></article>
+      <article class="photo-card"><img src="assets/plane-09.jpg" alt="PHAD paper plane design 9"><p>Paper plane · design 9</p></article>
+    </div>
+  </section>
+
+  <section class="section game" id="game">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">A tiny PHAD game</div>
+        <h2>Paper Plane Glide.</h2>
+      </div>
+      <p>How far can you fly?</p>
+    </div>
+    <div class="game-wrap">
+      <div class="game-top">
+        <strong>✈️ Paper Plane Glide</strong>
+        <span class="game-score">Score: <span id="gameScore">0</span> · Best: <span id="gameBest">0</span></span>
+      </div>
+      <canvas class="game-canvas" id="gameCanvas" width="720" height="320" role="img" aria-label="Paper plane flying game. Tap or press Space to fly upward and avoid paper stacks."></canvas>
+      <div class="game-controls">
+        <span>Tap / click or press Space to flap</span>
+        <button class="game-button" id="gameStart">Start flying</button>
+      </div>
+      <p class="game-tip">Tap to send your plane up; let go to glide down. Dodge the paper stacks and see if you can beat your best score!</p>
+    </div>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="storybox" aria-hidden="true">🌿</div>
+    <div>
+      <div class="eyebrow">A little about us</div>
+      <h2>Paper with a purpose.</h2>
+      <p>PHAD is a student-run project built around creativity, curiosity and thoughtful making. We make paper planes, boats, ninja stars, wands, and Tipi Tipi Top by hand.</p>
+      <p>Every exchange is made by our student team, and shares the belief that good things are worth taking the time to make.</p>
+      <div class="eyebrow" style="margin:22px 0 10px">Meet the student team</div>
+      <p style="color:var(--ink);font-weight:600;line-height:1.9">Ayansh · Divyaan · Param · Harshveer · Aarav</p>
+      <a class="button" href="#shop">Find your favourite&nbsp; →</a>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>A fun little exchange.</h2>
+    <p>Choose something handmade and exchange it for pens. No money needed. ♡</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="brand" href="#home">PHAD<small>HANDMADE · PLAYFUL · PHAD</small></a>
+  <span>Made with care, one fold at a time. © <span id="year"></span> PHAD</span>
+  <a href="#home">Back to top ↑</a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const items = [
+  {name:'Tipi Tipi Top',category:'tipi tipi top',price:2,emoji:'📄',art:'art-4',desc:'Folded from square paper · put four fingers inside to open and close it · exchange for 2 pens',tag:'PHAD favourite'},
+  {name:'Paper Plane — Classic',category:'planes',price:1,emoji:'✈️',image:'assets/plane-01.jpg',art:'art-1',desc:'Classic folded plane · exchange for 1 pen',tag:'Ready to fly'},
+  {name:'Paper Plane — Glider',category:'planes',price:2,emoji:'🛩️',image:'assets/plane-02.jpg',art:'art-2',desc:'Long-flying glider style · exchange for 2 pens',tag:'Glider style'},
+  {name:'Paper Plane — Dart',category:'planes',price:2,emoji:'🛫',image:'assets/plane-03.jpg',art:'art-3',desc:'Pointed dart design · exchange for 2 pens',tag:'Fast flyer'},
+  {name:'Paper Plane — Design 4',category:'planes',price:2,emoji:'✈️',image:'assets/plane-04.jpg',art:'art-5',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Plane — Design 5',category:'planes',price:2,emoji:'🛩️',image:'assets/plane-05.jpg',art:'art-6',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Plane — Design 6',category:'planes',price:2,emoji:'✈️',image:'assets/plane-06.jpg',art:'art-1',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Plane — Design 7',category:'planes',price:2,emoji:'🛩️',image:'assets/plane-07.jpg',art:'art-2',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Plane — Design 8',category:'planes',price:2,emoji:'🛫',image:'assets/plane-08.jpg',art:'art-3',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Plane — Design 9',category:'planes',price:2,emoji:'✈️',image:'assets/plane-09.jpg',art:'art-5',desc:'A PHAD folded plane design · exchange for 2 pens',tag:'PHAD design'},
+  {name:'Paper Boat — Classic',category:'boats',price:1,emoji:'⛵',art:'art-2',desc:'Classic folded paper boat · exchange for 1 pen',tag:'Paper boat'},
+  {name:'Paper Boat — Sailboat',category:'boats',price:2,emoji:'🚤',art:'art-3',desc:'A handmade boat design · exchange for 2 pens',tag:'Student-made'},
+  {name:'Ninja Star',category:'ninja stars',price:2,emoji:'✴️',art:'art-5',desc:'Folded paper ninja star · exchange for 2 pens',tag:'Folded by hand'},
+  {name:'Ninja Star — Colour Mix',category:'ninja stars',price:3,emoji:'⭐',art:'art-6',desc:'Colourful handmade star · exchange for 3 pens',tag:'Colourful'},
+  {name:'Paper Wand',category:'wands',price:2,emoji:'🪄',art:'art-7',desc:'Handmade paper wand · exchange for 2 pens',tag:'A little magic'},
+  {name:'Decorated Wand',category:'wands',price:3,emoji:'✨',art:'art-8',desc:'A decorated wand design · exchange for 3 pens',tag:'Student-made'}
+];
+
+let bag = [];
+let active = 'all';
+const products = document.getElementById('products');
+
+function render() {
+  const shown = items.filter(item => active === 'all' || item.category === active);
+  products.innerHTML = shown.map(item => `
+    <article class="product">
+      <div class="product-art ${item.art}">
+        ${item.image
+          ? '<img class="product-photo" src="' + item.image + '" alt="' + item.name + '" onerror="this.remove()"><span>' + item.emoji + '</span>'
+          : '<span>' + item.emoji + '</span>'}
+        <i class="tag">${item.tag}</i>
+      </div>
+      <h3>${item.name}</h3>
+      <p class="desc">${item.desc}</p>
+      <div class="buyrow">
+        <span class="price">${item.price} pens</span>
+        <button class="add" data-name="${item.name}">Add to bag&nbsp; +</button>
+      </div>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.add').forEach(button => {
+    button.onclick = () => add(button.dataset.name);
+  });
+}
+
+function add(name) {
+  bag.push(items.find(item => item.name === name));
+  document.getElementById('count').textContent = bag.length;
+  document.getElementById('total').textContent =
+    bag.reduce((sum, item) => sum + item.price, 0);
+
+  const toast = document.getElementById('toast');
+  toast.textContent = `${name} added to your bag ♡`;
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.onclick = () => {
+    active = button.dataset.filter;
+    document.querySelectorAll('.filter').forEach(filter => {
+      filter.classList.toggle('active', filter === button);
+    });
+    render();
+  };
+});
+
+document.querySelectorAll('[data-jump]').forEach(link => {
+  link.onclick = () => {
+    active = link.dataset.jump;
+    document.querySelectorAll('.filter').forEach(filter => {
+      filter.classList.toggle('active', filter.dataset.filter === active);
+    });
+    render();
+  };
+});
+
+document.getElementById('cartBtn').onclick = () => {
+  const message = bag.length
+    ? `Your bag has ${bag.length} item${bag.length === 1 ? '' : 's'} · Exchange: ${bag.reduce((sum, item) => sum + item.price, 0)} pens. Bring your pens to PHAD to exchange!`
+    : 'Your bag is empty for now. Have a look around!';
+  alert(message);
+};
+
+document.getElementById('year').textContent = new Date().getFullYear();
+render();
+
+/* Installable PHAD app */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+let installPrompt;
+const installButton = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+
+/* Paper Plane Glide game */
+(() => {
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const startButton = document.getElementById('gameStart');
+  const scoreLabel = document.getElementById('gameScore');
+  const bestLabel = document.getElementById('gameBest');
+  const width = canvas.width;
+  const height = canvas.height;
+  const plane = { x: 145, y: 155, vy: 0 };
+  let obstacles = [];
+  let score = 0;
+  let best = Number(localStorage.getItem('phadPlaneBest') || 0);
+  let playing = false;
+  let flap = false;
+  let last = 0;
+  let spawn = 0;
+
+  bestLabel.textContent = best;
+
+  function reset() {
+    plane.y = 155;
+    plane.vy = 0;
+    obstacles = [];
+    score = 0;
+    spawn = 0;
+    scoreLabel.textContent = '0';
+  }
+
+  function start() {
+    if (playing) return;
+    reset();
+    playing = true;
+    last = 0;
+    startButton.disabled = true;
+    startButton.textContent = 'Flying…';
+    requestAnimationFrame(loop);
+  }
+
+  function finish() {
+    playing = false;
+    flap = false;
+    startButton.disabled = false;
+    startButton.textContent = 'Fly again';
+    draw();
+    ctx.fillStyle = 'rgba(32,56,46,.68)';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.font = '700 30px sans-serif';
+    ctx.fillText('Nice flight!', width / 2, height / 2 - 8);
+    ctx.font = '16px sans-serif';
+    ctx.fillText('Score: ' + score + ' · Best: ' + best, width / 2, height / 2 + 23);
+  }
+
+  function addObstacle() {
+    const gap = 116;
+    const top = 42 + Math.random() * (height - gap - 115);
+    obstacles.push({ x: width + 20, top, gap, scored: false });
+  }
+
+  function drawCloud(x, y, size) {
+    ctx.fillStyle = 'rgba(255,255,255,.78)';
+    ctx.beginPath();
+    ctx.arc(x, y, 18 * size, 0, Math.PI * 2);
+    ctx.arc(x + 21 * size, y - 8 * size, 23 * size, 0, Math.PI * 2);
+    ctx.arc(x + 45 * size, y, 17 * size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawPaperStack(x, y, width, height) {
+    ctx.fillStyle = '#bd8c65';
+    ctx.fillRect(x, y, width, height);
+
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = i % 2 ? '#f8eddb' : '#e8d7c5';
+      ctx.fillRect(x + 4, y + 5 + i * 13, width - 8, 8);
+      ctx.strokeStyle = 'rgba(73,62,43,.18)';
+      ctx.strokeRect(x + 4, y + 5 + i * 13, width - 8, 8);
+    }
+  }
+
+  function draw() {
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#cfe3df');
+    sky.addColorStop(1, '#f8f5ed');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = '#edc982';
+    ctx.beginPath();
+    ctx.arc(620, 58, 27, 0, Math.PI * 2);
+    ctx.fill();
+
+    drawCloud(115, 62, .8);
+    drawCloud(395, 78, .65);
+
+    ctx.fillStyle = '#b8c9ad';
+    ctx.beginPath();
+    ctx.moveTo(0, 265);
+    ctx.quadraticCurveTo(180, 190, 365, 265);
+    ctx.quadraticCurveTo(540, 205, 720, 262);
+    ctx.lineTo(720, 320);
+    ctx.lineTo(0, 320);
+    ctx.fill();
+
+    for (const obstacle of obstacles) {
+      drawPaperStack(obstacle.x, 0, 54, obstacle.top);
+      drawPaperStack(
+        obstacle.x,
+        obstacle.top + obstacle.gap,
+        54,
+        height - (obstacle.top + obstacle.gap)
+      );
+    }
+
+    ctx.save();
+    ctx.translate(plane.x, plane.y);
+    ctx.rotate(Math.max(-.25, Math.min(.35, plane.vy * .035)));
+    ctx.font = '40px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✈️', 0, 0);
+    ctx.restore();
+
+    if (!playing) {
+      ctx.fillStyle = 'rgba(255,253,248,.76)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#20382e';
+      ctx.textAlign = 'center';
+      ctx.font = '700 23px sans-serif';
+      ctx.fillText('Ready, paper pilot?', width / 2, height / 2 - 7);
+      ctx.font = '15px sans-serif';
+      ctx.fillText('Press Start, then tap or press Space', width / 2, height / 2 + 20);
+    }
+  }
+
+  function loop(time) {
+    if (!playing) return;
+    if (!last) last = time;
+
+    const delta = Math.min((time - last) / 16.67, 2);
+    last = time;
+
+    plane.vy += (flap ? -.42 : .28) * delta;
+    plane.vy = Math.max(-5.2, Math.min(5.4, plane.vy));
+    plane.y += plane.vy * delta;
+
+    spawn += delta;
+    if (spawn > 88) {
+      addObstacle();
+      spawn = 0;
+    }
+
+    for (const obstacle of obstacles) {
+      obstacle.x -= 3.1 * delta;
+
+      if (!obstacle.scored && obstacle.x + 54 < plane.x) {
+        obstacle.scored = true;
+        score++;
+        scoreLabel.textContent = score;
+
+        if (score > best) {
+          best = score;
+          bestLabel.textContent = best;
+          localStorage.setItem('phadPlaneBest', best);
+        }
+      }
+
+      if (
+        plane.x + 12 > obstacle.x &&
+        plane.x - 12 < obstacle.x + 54 &&
+        (plane.y - 11 < obstacle.top ||
+          plane.y + 11 > obstacle.top + obstacle.gap)
+      ) {
+        finish();
+        return;
+      }
+    }
+
+    obstacles = obstacles.filter(obstacle => obstacle.x > -60);
+
+    if (plane.y < 12 || plane.y > height - 12) {
+      finish();
+      return;
+    }
+
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  startButton.addEventListener('click', start);
+
+  canvas.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    if (!playing) start();
+    flap = true;
+  });
+
+  window.addEventListener('pointerup', () => flap = false);
+  window.addEventListener('pointercancel', () => flap = false);
+
+  window.addEventListener('keydown', event => {
+    if (
+      (event.code === 'Space' || event.code === 'ArrowUp') &&
+      event.target !== startButton
+    ) {
+      event.preventDefault();
+      if (!playing) start();
+      flap = true;
+    }
+  });
+
+  window.addEventListener('keyup', event => {
+    if (event.code === 'Space' || event.code === 'ArrowUp') flap = false;
+  });
+
+  canvas.addEventListener('keydown', event => {
+    if (event.code === 'Space' || event.code === 'ArrowUp') {
+      event.preventDefault();
+      if (!playing) start();
+      flap = true;
+    }
+  });
+
+  canvas.addEventListener('keyup', () => flap = false);
+  canvas.tabIndex = 0;
+  draw();
+})();
+</script>
+</body>
+</html>
