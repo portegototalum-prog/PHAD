@@ -1,0 +1,13 @@
+{
+  "name": "PHAD — Paper Handmade and Dreams",
+  "short_name": "PHAD",
+  "description": "Student-made paper crafts, pen exchanges, and a paper-plane game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ed",
+  "theme_color": "#294b3b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
